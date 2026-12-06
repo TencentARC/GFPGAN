@@ -16,7 +16,7 @@ from tqdm import tqdm
 
 @MODEL_REGISTRY.register()
 class GFPGANModel(BaseModel):
-    """The GFPGAN model for Towards real-world blind face restoratin with generative facial prior"""
+    """The GFPGAN model for Towards real-world blind face restoration with generative facial prior"""
 
     def __init__(self, opt):
         super(GFPGANModel, self).__init__(opt)

@@ -408,7 +408,7 @@ class FacialComponentDiscriminator(nn.Module):
 
     def __init__(self):
         super(FacialComponentDiscriminator, self).__init__()
-        # It now uses a VGG-style architectrue with fixed model size
+        # It now uses a VGG-style architecture with fixed model size
         self.conv1 = ConvLayer(3, 64, 3, downsample=False, resample_kernel=(1, 3, 3, 1), bias=True, activate=True)
         self.conv2 = ConvLayer(64, 128, 3, downsample=True, resample_kernel=(1, 3, 3, 1), bias=True, activate=True)
         self.conv3 = ConvLayer(128, 128, 3, downsample=False, resample_kernel=(1, 3, 3, 1), bias=True, activate=True)
