@@ -1,3 +1,4 @@
+import numpy as np
 import pytest
 import yaml
 
@@ -94,3 +95,22 @@ def test_ffhq_degradation_dataset():
         opt['dataroot_gt'] = 'tests/data/gt'
         opt['io_backend'] = dict(type='lmdb')
         dataset = FFHQDegradationDataset(opt)
+
+
+def test_hflip_preserves_component_coordinates():
+    dataset = FFHQDegradationDataset.__new__(FFHQDegradationDataset)
+    dataset.out_size = 512
+    dataset.eye_enlarge_ratio = 1
+    dataset.components_list = {
+        '00000000': {
+            'left_eye': np.array([120., 180., 16.]),
+            'right_eye': np.array([340., 185., 16.]),
+            'mouth': np.array([225., 350., 32.])
+        }
+    }
+
+    original = dataset.get_component_coordinates(0, (False, ))
+    flipped = dataset.get_component_coordinates(0, (True, ))
+    assert flipped[0].tolist() == [157, 170, 188, 201]
+    for expected, actual in zip(original, dataset.get_component_coordinates(0, (False, ))):
+        assert actual.equal(expected)

@@ -9,6 +9,7 @@ from basicsr.data.data_util import paths_from_folder
 from basicsr.data.transforms import augment
 from basicsr.utils import FileClient, get_root_logger, imfrombytes, img2tensor
 from basicsr.utils.registry import DATASET_REGISTRY
+from copy import deepcopy
 from torchvision.transforms.functional import (adjust_brightness, adjust_contrast, adjust_hue, adjust_saturation,
                                                normalize)
 
@@ -121,6 +122,8 @@ class FFHQDegradationDataset(data.Dataset):
         """Get facial component (left_eye, right_eye, mouth) coordinates from a pre-loaded pth file"""
         components_bbox = self.components_list[f'{index:08d}']
         if status[0]:  # hflip
+            # Keep cached landmarks unchanged for subsequent samples.
+            components_bbox = deepcopy(components_bbox)
             # exchange right and left eye
             tmp = components_bbox['left_eye']
             components_bbox['left_eye'] = components_bbox['right_eye']
